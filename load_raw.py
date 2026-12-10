@@ -2,23 +2,21 @@ import glob
 import os
 
 import pandas as pd
-import snowflake.connector 
+import snowflake.connector
 from snowflake.connector.pandas_tools import write_pandas
 
-ACCOUNT = "PSRCWYD-EN79552"
-USER = "HAMZABENALLOU382@GMAIL.COM"
-PASSWORD = os.getenv("SNOWFLAKE_PASSWORD", "Hamza!@#123")
-ROLE = "DBT_ROLE"
-WAREHOUSE = "DBT_WH"
-DATABASE = "ANALYTICS"
+REQUIRED = ["SNOWFLAKE_ACCOUNT", "SNOWFLAKE_USER", "SNOWFLAKE_PASSWORD"]
+missing = [v for v in REQUIRED if not os.getenv(v)]
+if missing:
+    raise SystemExit(f"Missing environment variables: {', '.join(missing)}")
 
 conn = snowflake.connector.connect(
-    account=ACCOUNT,
-    user=USER,
-    password=PASSWORD,
-    role=ROLE,
-    warehouse=WAREHOUSE,
-    database=DATABASE,
+    account=os.environ["SNOWFLAKE_ACCOUNT"],
+    user=os.environ["SNOWFLAKE_USER"],
+    password=os.environ["SNOWFLAKE_PASSWORD"],
+    role=os.getenv("SNOWFLAKE_ROLE", "DBT_ROLE"),
+    warehouse=os.getenv("SNOWFLAKE_WAREHOUSE", "DBT_WH"),
+    database="RAW",
 )
 cur = conn.cursor()
 cur.execute("create schema if not exists RAW.OLIST")
