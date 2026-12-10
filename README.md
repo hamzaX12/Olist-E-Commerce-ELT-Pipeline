@@ -7,7 +7,7 @@ and models it into a star schema with dbt, with automated data quality tests.
 CSV (Kaggle) → Python loader → Snowflake RAW → dbt staging (views) → dbt marts (star schema)
 
 ## Data model
-![Lineage](docs/images/lineage.png)
+![Lineage](/olist_dbt/docs/images/lineage.png)
 - 8 staging models, 6 mart models (4 dimensions, 2 fact tables)
 - <N> data tests (unique, not_null, relationships, accepted_values)
 
