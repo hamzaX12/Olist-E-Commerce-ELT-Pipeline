@@ -4,3 +4,4 @@ olist_dbt/target/
 olist_dbt/dbt_packages/
 olist_dbt/logs/
 *.p8
+airflow/.env
